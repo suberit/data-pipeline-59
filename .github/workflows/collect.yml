@@ -1,4 +1,9 @@
 name: CSQAQ Collect
+run-name: "CSQAQ Collect [${{ inputs.trace_id || github.run_id }}]"
+
+concurrency:
+  group: collect-${{ github.repository }}
+  cancel-in-progress: false
 
 on:
   workflow_dispatch:
@@ -19,6 +24,10 @@ on:
         description: 'Token索引'
         required: true
         default: '0'
+      trace_id:
+        description: '唯一追踪ID'
+        required: false
+        default: ''
 
 jobs:
   collect:
